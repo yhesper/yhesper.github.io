@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hang"Hesper"Yin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100;0,300;0,400;0,700;1,300;1,400;1,700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../bunny_bob_better.png">
+  <link href="../style.css" rel="stylesheet">
+  <style>
+    /* One-at-a-time photo carousel */
+    .carousel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 32px 0 12px;
+    }
+    .carousel img {
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgb(225, 225, 225);
+      background: rgba(255, 255, 255, 0.9);
+      color: rgb(57, 58, 58);
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .carousel-btn:hover {
+      background: rgb(255, 227, 227);
+    }
+    .carousel-btn.prev { left: calc(50% - 240px - 44px); }
+    .carousel-btn.next { right: calc(50% - 240px - 44px); }
+    @media (max-width: 600px) {
+      .carousel-btn.prev { left: 4px; }
+      .carousel-btn.next { right: 4px; }
+    }
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgb(220, 220, 220);
+      cursor: pointer;
+    }
+    .dot.active {
+      background: rgb(255, 163, 163);
+    }
+  </style>
+</head>
+<body>
+
+<div style="font-family: 'Roboto Condensed';font-weight:400;position:absolute;top:60px;right:120px;font-size:20px;">
+  <a href="../blog.html" style="color:rgb(57, 58, 58);text-decoration: none;">Blog</a>
+  <span style="font-weight:700;color: rgb(241, 151, 151);">/</span>
+  <a href="../index.html" style="color:rgb(57, 58, 58);text-decoration: none;">Home</a>
+</div>
+
+<div class="page-wrap" style="max-width:640px;margin:60px auto;background-color:rgb(255, 255, 255);padding:50px;color:rgb(57, 58, 58);">
+    <!-- TODO: replace with the real post title -->
+    <h1 style="font-family: 'Roboto';font-weight: 300;">On Pottery</h1>
+    <p style="font-family: 'Roboto Condensed';font-weight:300; font-size: 16px;color:rgb(150,150,150);margin-top:-15px;">
+      Sep 2026
+    </p>
+
+    <!-- Photo album -->
+    <div class="carousel">
+      <button class="carousel-btn prev" id="prevBtn" aria-label="Previous photo">&#8249;</button>
+      <img id="carouselImg" src="" alt="">
+      <button class="carousel-btn next" id="nextBtn" aria-label="Next photo">&#8250;</button>
+    </div>
+    <div class="carousel-dots" id="carouselDots"></div>
+
+    <!-- Essay -->
+    <p style="font-family: 'Roboto Condensed';font-weight:300; font-size: 18px; line-height: 1.5;">
+      <!-- Some pottery pieces I created over past year. -->
+    </p>
+</div>
+
+<script>
+  const photos = [
+    { src: 'media/pottery/pottery-1.jpg', alt: 'Pottery piece: a speckled mug with a heart' },
+    { src: 'media/pottery/pottery-2.jpg', alt: 'Pottery piece: a wavy trinket dish with sea creature drawings, holding a ring and a necklace' },
+    { src: 'media/pottery/pottery-3.jpg', alt: 'Pottery piece: a goose-shaped bowl holding a foil-wrapped chocolate' }
+  ];
+  let current = 0;
+  const img = document.getElementById('carouselImg');
+  const dots = document.getElementById('carouselDots');
+
+  photos.forEach((_, i) => {
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.addEventListener('click', () => show(i));
+    dots.appendChild(dot);
+  });
+
+  function show(index) {
+    current = (index + photos.length) % photos.length;
+    img.src = photos[current].src;
+    img.alt = photos[current].alt;
+    [...dots.children].forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+
+  show(0);
+</script>
+</body>
+</html>
